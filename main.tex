@@ -1,0 +1,559 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[A determinant comparison for activated random walk]{A determinant comparison for activated random walk stationary laws, with conditional incompressibility in one dimension and near full occupancy in all dimensions}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+For activated random walk on a finite set with a killed jump matrix $P$, let $\pi_P$ be the stationary law of the driven-dissipative chain, which by a theorem of Levine and Liang is the law of the stabilization of one active particle per site. We prove that $\det(I-P)\,\pi_P(E)\le\det(I-Q)\,\pi_Q(E)$ for every event $E$ whenever $0\le Q\le P$ entrywise. Killing all jumps between a window and its complement turns this into a bound on the wired law of a window by the law of the isolated window, with an explicit determinant multiplier. In one dimension the multiplier is at most $(L+1)(1+h)$ for a window of $L$ sites at distance $h$ from the nearer end, and in dimensions $d\ge3$ it is at most $g_d^{|\partial B|}$ uniformly in the ambient volume. Combined with the tail bounds of Hoffman, Johnson and Junge for the number of sleeping particles in an interval, and with a count of the sparse sets of windows, this gives: in $d=1$, the infinite-volume stationary law of Levine and Silvestri's Conjecture~13, if it exists, satisfies their incompressibility Conjecture~20 and the matching lower-tail bound; without that hypothesis the same bounds hold for spatially averaged subsequential limits, and for half-line limits with multiplier $L+1$. In every dimension $d\ge2$ we prove a volume-exponential bound on the probability that a cube is within a density $\delta(d,\lambda)>0$ of full occupancy, for isolated cubes, for every subsequential wired limit when $d\ge3$, and under Conjecture~13 when $d=2$. The constants in $d\ge2$ are explicit but far from sharp, and in $d\le2$ the transfer to full-space limits retains only half of the exponential rate of the isolated window. The intermediate densities in $d\ge2$, and Conjecture~13 itself, remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The wired chain and the conjectures}
+Activated random walk (ARW) with sleep rate $\lambda>0$ is a system of particles that are either active or sleeping. An active particle that is alone at its site falls asleep at rate $\lambda$ and jumps at rate $1$ according to a random walk kernel; a sleeping particle does not move and becomes active as soon as another particle arrives at its site. On a finite set $V\subset\mathbb{Z}^d$ with particles killed when they leave $V$, every configuration stabilizes after finitely many steps, and adding one active particle at a fixed site $v$ and stabilizing defines a Markov chain on stable configurations, the \emph{wired chain}~\cite[Section~5]{LS}. Levine and Liang proved that the stabilization of one active particle per site of $V$ has the law of a stationary distribution of this chain, for every driving sequence, and that this stationary distribution is unique when the driving sequence is thorough~\cite[Theorem~1 and Lemma~6]{LL}. We write $\pi_V$ for this law.
+
+Levine and Silvestri formulated a set of universality conjectures for ARW~\cite{LS}. We use three of them, with their numbering in~\cite{LS}. Let $|\eta|$ denote the number of particles of a stable configuration $\eta$.
+
+\smallskip
+\noindent\emph{Conjecture~11 of~\cite{LS} (stationary density $\zeta_s$).} There is $\zeta_s=\zeta_s(\mathbb{Z}^d,\lambda)$ such that $|{\operatorname{Stab}_{V_n}(1_{V_n})}|/\#V_n\to\zeta_s$ in probability for every exhaustion $V_1\subset V_2\subset\cdots$ of $\mathbb{Z}^d$ with $\#\partial V_n/\#V_n\to0$.
+
+\smallskip
+\noindent\emph{Conjecture~13 of~\cite{LS} (infinite-volume limit).} For any fixed finite set $W\subset\mathbb{Z}^d$, the measures $\pi_V|_W$ have a limit as $V\uparrow\mathbb{Z}^d$, and this limit does not depend on the exhaustion of $\mathbb{Z}^d$.
+
+\smallskip
+\noindent\emph{Conjecture~20 of~\cite{LS} (incompressibility).} Let $\pi$ be the limit law of Conjecture~13 and $S_L$ the number of sleeping particles in $[1,L]^d$. For each $\zeta>\zeta_s$ there is $c=c(\zeta,\lambda)>0$ such that $\pi(S_L\ge\zeta L^d)\le\exp(-cL^d)$.
+
+\smallskip
+Conjecture~20 refers to the law $\pi$ of Conjecture~13 and is meaningful only once that law exists. Levine and Silvestri remark that the ideas of Asselah, Forien and Gaudilli\`ere~\cite{AFG} and of Forien and Gaudilli\`ere~\cite{FG} may be useful in proving incompressibility for $\zeta$ close to $1$~\cite[Section~5.5]{LS}.
+
+\subsection{Results}
+Let $V$ be finite. A \emph{kernel} on $V$ is a matrix $P=(P(x,y))_{x,y\in V}$ with nonnegative entries and row sums at most $1$; the defect $1-\sum_yP(x,y)$ is the probability of a jump from $x$ into the sink. The kernel is \emph{transient} if the sink can be reached from every vertex, that is, if its spectral radius is less than $1$; then $G_P=(I-P)^{-1}=\sum_{k\ge0}P^k$ is the Green matrix of the killed walk. Fix sleep rates $\lambda_x\in(0,\infty)$, $x\in V$, and write $\pi_P$ for the law of the stabilization of one active particle per site in ARW with kernel $P$ (Section~\ref{sec:setting}). For $V\subset\mathbb{Z}^d$ and simple random walk killed outside $V$, $\pi_P$ is the law $\pi_V$ above.
+
+\begin{theorem}[Comparison]\label{thm:A}
+Let $P$ and $Q$ be kernels on a finite set $V$ with $0\le Q\le P$ entrywise and $P$ transient, and fix the same sleep rates for both. Then for every event $E$ of stable configurations,
+\begin{equation}\label{eq:A}
+\det(I-P)\,\pi_P(E)\le\det(I-Q)\,\pi_Q(E).
+\end{equation}
+\end{theorem}
+
+Killing every jump between a set $B\subset V$ and its complement $C$ gives independent laws on $B$ and $C$ (Corollary~\ref{cor:window}), so that for every event $E$ on $B$
+\begin{equation}\label{eq:window}
+\pi_V(E\text{ on }B)\le R_V(B)\,\pi_B(E),\qquad R_V(B)=\frac{\det(I-P_B)\det(I-P_C)}{\det(I-P_V)} .
+\end{equation}
+For an interval $B$ of $L$ sites with $a$ and $b$ sites of the interval $V$ to its left and right, $R_V(B)=(a+1)(L+1)(b+1)/(a+b+L+1)$; for $d\ge3$, $R_V(B)\le g_d^{|\partial_{\mathrm{in}}B|}$ for all finite $V\supset B$, where $g_d$ is the expected number of visits of simple random walk to its starting point (Propositions~\ref{prop:interval} and~\ref{prop:transient}).
+
+In dimension one let $\rho_*(\lambda)$ be the critical density of Hoffman, Johnson and Junge~\cite{HJJ}, the common value of the critical densities of the driven-dissipative, point-source and fixed-energy models~\cite[Theorem~1.1]{HJJ}. By Lemma~\ref{lem:zetas}, Conjecture~11 holds in $d=1$ with $\zeta_s=\rho_*$. Let $\bar\pi_N$ be the law of the configuration of $\pi_{[1,N]}$ (extended by $0$ outside $[1,N]$) seen from a uniformly chosen site of $[1,N]$; see Section~\ref{sec:one}.
+
+\begin{theorem}[One dimension]\label{thm:B}
+Let $d=1$ and $0<\lambda<\infty$, and let $S_L$ be the number of sleeping particles in $[1,L]$.
+\begin{enumerate}
+\item[(a)] Assume Conjecture~13 of~\cite{LS} holds in $d=1$, with limit law $\pi$. For every $\zeta>\rho_*$ there is $c>0$ with $\pi(S_L\ge\zeta L)\le e^{-cL}$ for all $L\ge1$, and for every $0\le\zeta<\rho_*$ there is $c>0$ with $\pi(S_L\le\zeta L)\le e^{-cL}$ for all $L\ge1$. In particular, in $d=1$ Conjecture~13 implies Conjecture~20.
+\item[(b)] Without any assumption, the conclusions of (a) hold for every subsequential weak limit $\bar\mu$ of $(\bar\pi_N)_{N\ge1}$ in place of $\pi$.
+\item[(c)] Without any assumption, every subsequential limit $\mu_+$ of $\pi_{[1,N]}$ as $N\to\infty$ satisfies $\mu_+(E)\le(L+1)\,\pi_{[1,L]}(E)$ for every event $E$ on $[1,L]$. Consequently, for $\zeta>\rho_*$ there are $C,c>0$ with $\mu_+(S_L\ge\zeta L)\le Ce^{-cL}$, and
+\[
+\limsup_{L\to\infty}\tfrac1L\log\mu_+(S_L\ge\zeta L)\le\limsup_{L\to\infty}\tfrac1L\log\pi_{[1,L]}(S_L\ge\zeta L);
+\]
+the same holds for $\{S_L\le\zeta L\}$ with $\zeta<\rho_*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Near full occupancy]\label{thm:C}
+Let $d\ge2$ and $0<\lambda<\infty$, and let $S_L$ be the number of sleeping particles in $B_L=[1,L]^d$. There are $\delta,c,C>0$ depending only on $d$ and $\lambda$ such that:
+\begin{enumerate}
+\item[(a)] $\pi_{B_L}(S_L\ge(1-\delta)L^d)\le Ce^{-cL^d}$ for all $L\ge1$;
+\item[(b)] if $d\ge3$, then $\pi_V(S_L\ge(1-\delta)L^d)\le Ce^{-cL^d}$ for all $L\ge1$ and every finite $V\supset B_L$, and hence $\mu(S_L\ge(1-\delta)L^d)\le Ce^{-cL^d}$ for every subsequential local limit $\mu$ of the laws $\pi_V$ as $V\uparrow\mathbb{Z}^d$;
+\item[(c)] if $d=2$ and Conjecture~13 of~\cite{LS} holds with limit law $\pi$, then $\pi(S_L\ge(1-\delta)L^2)\le Ce^{-cL^2}$ for all $L\ge1$.
+\end{enumerate}
+\end{theorem}
+
+If Conjecture~13 holds in some dimension $d\ge2$, then by (b) or (c) its limit law has density at most $1-\delta$, and Markov's inequality removes the constant $C$ (Remark~\ref{rem:noC}): the bound of Conjecture~20 then holds for every $\zeta>1-\delta$, with $c$ depending on $\zeta$. Without Conjecture~13, the bound of Theorem~\ref{thm:C}(c) holds in every $d\ge2$ for all subsequential limits of the law of $\pi_{[1,N]^d}$ seen from a uniformly chosen site (Remark~\ref{rem:average}).
+
+We note two limitations. First, the transfer from isolated windows to infinite volume in Theorem~\ref{thm:B}(a),(b) and Theorem~\ref{thm:C}(c) bounds the infinite-volume probability by a constant times $L^{O(1)}$ (respectively $e^{O(L^{d-1})}$) times the \emph{square root} of the isolated probability (Propositions~\ref{prop:sparse} and~\ref{prop:row}); the exponential rate obtained is therefore at least half of the isolated one, and no claim is made that it equals it. For half-line limits (Theorem~\ref{thm:B}(c)) and for $d\ge3$ (Theorem~\ref{thm:C}(b)) the rate is not reduced. Second, the constants $\delta$ and $c$ in Theorem~\ref{thm:C} are explicit but far from sharp. They come from a fixed tile size in the plane, and at $\lambda=1$ the argument gives $\delta$ of order $10^{-4}$ (Remark~\ref{rem:constants}).
+
+\subsection{Relation to earlier work}
+The exact sampler and its stationarity are due to Levine and Liang~\cite[Theorem~1]{LL}, and uniqueness of the stationary law for a thorough driving sequence is~\cite[Lemma~6]{LL}; both are used in the proof of Theorem~\ref{thm:A}. In one dimension Hoffman, Johnson and Junge proved the density conjecture~\cite[Theorem~1.1]{HJJ}, together with exponential lower and upper tails for the number $S_n$ of sleepers under $\pi_{[0,n]}$ around $\rho_*$~\cite[Propositions~8.5 and~8.6]{HJJ}; Forien gave a second proof with an exponential lower tail~\cite[Theorem~2]{Fo}. These isolated-interval tails are the inputs of Theorem~\ref{thm:B}. Johnson, Junge and Meisel proved that for every subinterval $I$ of $[1,n]$ with $m$ sites, $\pi_{[1,n]}(|\rho_*m-S_I|\ge\epsilon m)\le Cn^6e^{-cm}$~\cite[Theorem~1.1]{JJM}, remarking that this is in the spirit of Conjecture~20; their proof combines the boundary-input identity~\cite[Lemma~3.1]{JJM} (see also Hoffman, Richey and Son~\cite[Lemma~4.1]{HRS}) with a union bound over at most $n^3$ boundary inputs at each end, whose number is controlled by a least-action comparison with independent random walks~\cite[Section~3]{JJM}. Johnson, Junge and Meisel also identify the mean odometer of a stationary avalanche with the random-walk odometer~\cite[Proposition~5.8]{JJM}. Hoffman, Richey and Son identified the single-site occupation probability of subsequential local limits for the point-source model on $\mathbb{Z}$~\cite[Theorem~1.1]{HRS}. Kaufman and Meisel determined the asymptotics of the critical density $\rho_c$ as $\lambda\to\infty$ and $\lambda\to0$, for instance $\rho_c=1-p_{\mathrm{esc}}/\lambda+o(1/\lambda)$ for transient walks~\cite[Theorem~2]{KM}; these concern the fixed-energy critical density, not the probability of dense configurations under the stationary law. The proof of Lemma~\ref{lem:fullatom} follows a particle on a fully occupied background until it returns to its starting site; the same loop device appears in the proof of Asselah, Forien and Gaudilli\`ere that $\rho_c<1$~\cite[Sections~1.4.3 and~2.4]{AFG}. For the abelian sandpile on $\mathbb{Z}^d$, $d\ge2$, the infinite-volume limit of the stationary law along the boxes $[-n,n]^d$ exists by a theorem of Athreya and J\'arai~\cite{AJ}; for ARW, Conjecture~13 is open in every dimension.
+
+The new results are as follows. Theorem~\ref{thm:A}, which compares exact-sampler laws for different kernels with the determinant ratio as multiplier, and its consequence~\eqref{eq:window}, are new. In the interval geometry,~\eqref{eq:window} with the tails of~\cite{HJJ} gives $\pi_{[1,n]}(|\rho_*m-S_I|\ge\epsilon m)\le C(m+1)(1+h)e^{-cm}$ with $h$ the distance from $I$ to the nearer end of $[1,n]$, which sharpens the prefactor $n^6$ of~\cite[Theorem~1.1]{JJM}. In $d\ge3$ the multiplier is bounded uniformly in the ambient volume. Exponential bounds for infinite-volume limits of the ARW stationary law, conditional or not, and volume-exponential bounds near full occupancy for the finite stationary laws in $d\ge2$ do not appear in the works cited above; Theorems~\ref{thm:B} and~\ref{thm:C} supply both. The tails of the finite interval law in $d=1$ were known~\cite{HJJ,Fo,JJM}. The intermediate densities in $d\ge2$ and Conjecture~13 itself are not addressed.
+
+\subsection{Organization}
+Section~\ref{sec:setting} collects the facts about ARW on finite networks that are used. Theorem~\ref{thm:A} is proved in Section~\ref{sec:A}, and the window multipliers in Section~\ref{sec:windows}. Section~\ref{sec:one} proves Theorem~\ref{thm:B}, and Section~\ref{sec:full} proves Theorem~\ref{thm:C}. Section~\ref{sec:remarks} records a flux bound based on the method of~\cite{JJM} and the exact finite checks.
+
+\section{Activated random walk on a finite network}\label{sec:setting}
+
+We use the instruction-stack formalism of Levine and Liang~\cite[Section~1]{LL}. Let $V$ be finite with a transient kernel $P$ and sleep rates $\lambda_x\in[0,\infty)$, and put $q_x=\lambda_x/(1+\lambda_x)$. A configuration is a map $\sigma:V\to\{0,\mathfrak s,1,2,\dots\}$, where $\mathfrak s$ is a sleeping particle and $k\ge1$ means $k$ active particles; $\sigma$ is \emph{stable} if it takes values in $\{0,\mathfrak s\}$, and $\Omega_V=\{0,\mathfrak s\}^V$. Adding an active particle at $x$ to a configuration with a sleeper at $x$ produces two active particles there. For each $x\in V$ let $(\rho_{n,x})_{n\ge1}$ be i.i.d.\ instructions, independent over $x$: \emph{sleep} with probability $q_x$, \emph{jump to $y\in V$} with probability $(1-q_x)P(x,y)$, and \emph{jump to the sink} with the remaining probability. Firing a site $x$ with $\sigma(x)\ge1$ executes its next unused instruction: a sleep instruction turns a single active particle into a sleeper and has no effect if $\sigma(x)\ge2$, and a jump moves one particle from $x$ to its destination, waking a sleeper there, or removes it if the destination is the sink. The following facts are proved in~\cite{LL}.
+
+\begin{enumerate}
+\item[(F1)] \emph{Abelian property}~\cite[Section~1.1, first remark; Section~1.3; Lemma~3]{LL}. All legal complete executions for $\sigma$ have the same odometer and the same final configuration $\operatorname{Stab}_P(\sigma)$, and the odometer of any legal execution is bounded by that of a complete one. If $F$ is the odometer of stabilizing $\phi_1$, then $\operatorname{Stab}(\phi_1+\phi_2)=\operatorname{Stab}^F(\operatorname{Stab}(\phi_1)+\phi_2)$, where $\operatorname{Stab}^F$ uses the instructions not used by $F$. Every configuration stabilizes after finitely many firings almost surely.
+\item[(F2)] \emph{Strong Markov property for instructions}~\cite[Lemma~1]{LL}. If $F:V\to\mathbb{N}$ is random with $\{F=f\}$ determined by the instructions $(\rho_{n,x})_{n\le f(x)}$ for every $f$, then the unused instructions $(\rho_{F(x)+n,x})_{n\ge1,x\in V}$ are independent of the used ones and have the law of fresh instructions; Levine and Liang attribute this to~\cite[Proposition~4]{LSjsp}.
+\item[(F3)] \emph{Exact sampling}~\cite[Theorem~1]{LL}. Let $\pi_P$ be the law of $\operatorname{Stab}_P(1_V)$. If $\sigma_0\sim\pi_P$ is independent of the instructions, then $\operatorname{Stab}_P(\sigma_0+\delta_{u_1}+\dots+\delta_{u_t})\sim\pi_P$ for every deterministic sequence $u_1,\dots,u_t\in V$.
+\item[(F4)] \emph{Uniqueness}~\cite[Lemma~6]{LL}. If every vertex is reachable from $r$ under $P$, then $\pi_P$ is the unique stationary distribution of the Markov chain with transition kernel $K^P_r(\sigma,\cdot)=\text{law of }\operatorname{Stab}_P(\sigma+\delta_r)$.
+\end{enumerate}
+
+In (F4), the driving sequence constant equal to $r$ is thorough in the sense of~\cite{LL} precisely when $r$ reaches every vertex. Levine and Liang allow $\lambda_x\in[0,\infty]$; we use $\lambda_x=0$ only for an auxiliary relay vertex in Section~\ref{sec:A}. By~(F1) and~(F3), if $\sigma_0\sim\pi_P$ independently of the instructions and $a$ is a deterministic finite configuration of active particles, then $\operatorname{Stab}_P(\sigma_0+a)\sim\pi_P$; in particular $\operatorname{Stab}_P(1_V+a)\sim\pi_P$.
+
+For a configuration $\sigma$ let $|\sigma|(z)\in\{0,1,2,\dots\}$ be the number of particles at $z$. The next lemma is a mass-balance version, for general kernels, of the identification of mean odometers in~\cite[Proposition~5.8]{JJM}, which is proved there by comparing two stabilization orders.
+
+\begin{lemma}[Mean jump counts]\label{lem:mean}
+Let $\sigma_0$ be a random configuration, independent of the instructions, with at most $M<\infty$ particles. Let $J(y)$ be the number of jump instructions executed at $y$ while stabilizing $\sigma_0$, and $J(y,z)$ the number of these with destination $z\in V$. Then $u(y)=\mathbb{E}J(y)$ is finite, $\mathbb{E}J(y,z)=u(y)P(y,z)$, and
+\[
+u(I-P)=\mathbb{E}|\sigma_0|-\mathbb{E}|\operatorname{Stab}_P(\sigma_0)|
+\]
+as row vectors. In particular, if $\sigma_0=\eta+a$ with $\eta\sim\pi_P$ independent of the instructions and $a$ a deterministic configuration of active particles, then $u=a\,G_P$.
+\end{lemma}
+
+\begin{proof}
+Fire, at each step, the unstable site of smallest index in a fixed order of $V$, and let $\tau<\infty$ be the number of firings. Let $\mathcal{F}_n$ be generated by $\sigma_0$ and the instructions read in the first $n$ firings. Given $\mathcal{F}_{n-1}$ and $\{\tau\ge n\}$, the site $y$ of the $n$th firing and the index of the instruction it reads are determined, and that instruction has not been read before; hence it is independent of $\mathcal{F}_{n-1}$ with its original law. So $\mathbf{1}\{\text{jump to }z\}-P(y,z)\mathbf{1}\{\text{jump}\}$ has conditional mean zero, and summing over the first $n\wedge\tau$ firings gives $\mathbb{E}J_n(y,z)=P(y,z)\,\mathbb{E}J_n(y)$ for the counts $J_n$ up to firing $n\wedge\tau$. Sleep instructions do not change particle counts, so $|\sigma_{n\wedge\tau}|(z)=|\sigma_0|(z)+\sum_yJ_n(y,z)-J_n(z)$, and with $u_n(y)=\mathbb{E}J_n(y)$,
+\[
+u_n(I-P)=\mathbb{E}|\sigma_0|-\mathbb{E}|\sigma_{n\wedge\tau}|\le\mathbb{E}|\sigma_0| .
+\]
+Multiplying on the right by $G_P\ge0$ gives $u_n\le\mathbb{E}|\sigma_0|\,G_P$, so $u=\lim_nu_n$ is finite by monotone convergence. Since all counts are bounded by $M$, bounded convergence gives the identity, and by~(F1) it does not depend on the execution chosen. If $\sigma_0=\eta+a$, then $\operatorname{Stab}_P(\sigma_0)\sim\pi_P$ by~(F3), so $\mathbb{E}|\sigma_0|-\mathbb{E}|\operatorname{Stab}_P(\sigma_0)|=a$.
+\end{proof}
+
+We also use two facts of linear algebra. For a nonnegative matrix $A$ with spectral radius less than $1$,
+\begin{equation}\label{eq:logdet}
+\log\det(I-A)=-\sum_{k\ge1}\frac{\operatorname{tr}(A^k)}{k},
+\end{equation}
+since $\det(I-A)=\prod_i(1-\mu_i)$ over the eigenvalues $\mu_i$, all of modulus less than $1$. Hence $\det(I-A)>0$, and if $0\le A\le A'$ entrywise with $A'$ of spectral radius less than $1$, then $A$ has spectral radius less than $1$ and
+\begin{equation}\label{eq:mono}
+\det(I-A')\le\det(I-A).
+\end{equation}
+For $W\subset V$ write $P_W$ for the principal submatrix of $P$ on $W$, that is, the kernel in which jumps leaving $W$ are killed, and $G_W=G_{P_W}$. By Cramer's rule, for $s\in W$,
+\begin{equation}\label{eq:cramer}
+\frac{\det(I-P_{W\setminus\{s\}})}{\det(I-P_W)}=G_W(s,s).
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+Since $Q\le P$, the kernel $Q$ is transient and both determinants in~\eqref{eq:A} are positive by~\eqref{eq:logdet}. It suffices to prove~\eqref{eq:A} for atoms $E=\{\xi\}$, $\xi\in\Omega_V$.
+
+\begin{proof}[Step 1: one entry, $Q$ irreducible]
+Assume that $Q$ is irreducible and $P=Q+t\,e_xe_r^{\mathsf T}$ for some $x,r\in V$ (possibly $x=r$) and $t>0$. By the matrix determinant lemma,
+\begin{equation}\label{eq:mdl}
+\det(I-Q)=\det(I-P+te_xe_r^{\mathsf T})=\det(I-P)\,\big(1+t\,G_P(r,x)\big).
+\end{equation}
+Add a relay vertex $w$ with sleep rate $\lambda_w=0$ and form the kernel $P'$ on $V'=V\cup\{w\}$ with $P'(y,z)=Q(y,z)$ for $y,z\in V$, $P'(x,w)=t$, $P'(w,r)=1$ and all other entries $0$. It is transient, and every instruction at $w$ is a jump to $r$. If every arrival at $w$ is followed at once by a firing of $w$, then a jump from $x$ to $w$ followed by the jump from $w$ to $r$ has probability $(1-q_x)t$ and moves the particle from $x$ to $r$. Replacing ``jump to $w$'' by ``jump to $r$'' in the instructions at $x$ therefore produces i.i.d.\ instructions with the law of ARW with kernel $P$, and such an execution on $V'$ is, on $V$, a legal complete execution of ARW with kernel $P$. Consequently, for every initial configuration $\sigma$ on $V$, the restriction to $V$ of $\operatorname{Stab}_{P'}(\sigma)$ has the law of $\operatorname{Stab}_P(\sigma)$, and $w$ is empty at the end.
+
+Let $X_0\sim\pi_P$ be independent of the instructions on $V'$, and let $Y=\operatorname{Stab}_{P'}(X_0+\delta_r)$. By the previous paragraph and~(F3), $Y|_V\sim\pi_P$ and $Y(w)=0$. Now stabilize $X_0+\delta_r$ on $V'$ in stages. Stage~$1$ fires only sites of $V$ until $V$ is stable; particles jumping to $w$ wait there. For $j\ge2$, if $w$ is occupied at the end of stage $j-1$, stage $j$ fires $w$ once and then fires sites of $V$ until $V$ is stable again. Let $T$ be the number of stages and $X_j$ the configuration on $V$ at the end of stage $j$. This is a legal execution on $V'$, it is finite because its odometer is bounded by the odometer of a complete execution~(F1), and it ends only when $V$ is stable and $w$ is empty. It is therefore complete, and by~(F1) $X_T=Y|_V\sim\pi_P$.
+
+Within a stage the particles on $V$ perform ARW whose instructions at $y\in V$ are sleep with probability $q_y$, jump to $z\in V$ with probability $(1-q_y)Q(y,z)$, and otherwise leave $V$ (into the sink or into $w$). This is ARW with kernel $Q$. By~(F2), applied conditionally on $X_0$ (which is independent of the instructions) to the odometer $F_{j-1}$ of the first $j-1$ stages, on the event $\{T\ge j\}$, which is determined by the instructions used in those stages, the configuration $X_j$ is the $Q$-stabilization of $X_{j-1}+\delta_r$ computed with fresh instructions. Hence, for every function $f$ on $\Omega_V$ and $K=K^Q_r$,
+\begin{equation}\label{eq:markovstep}
+\mathbb{E}\big[f(X_j)\mathbf{1}\{T\ge j\}\big]=\mathbb{E}\big[Kf(X_{j-1})\mathbf{1}\{T\ge j\}\big],\qquad j\ge1.
+\end{equation}
+The number $T-1$ of firings of $w$ equals the number of jumps from $x$ to $w$. Lemma~\ref{lem:mean} on $V'$ with $a=\delta_r$ (the initial and final configurations have the same law on $V$ and $w$ is empty at both ends) gives $u'(I-P')=e_r^{\mathsf T}$, where $u'$ is the vector of mean jump counts on $V'$. The $w$-coordinate reads $u'(w)=t\,u'(x)$, and the coordinates in $V$ read $u'|_V(I-Q)-t\,u'(x)e_r^{\mathsf T}=e_r^{\mathsf T}$, that is, $u'|_V(I-P)=e_r^{\mathsf T}$. Hence $u'(x)=G_P(r,x)$, and by~\eqref{eq:mdl}
+\[
+\mathbb{E}T=1+t\,G_P(r,x)=\frac{\det(I-Q)}{\det(I-P)}<\infty .
+\]
+Define the finite measure $\nu(f)=\mathbb{E}\sum_{j=1}^Tf(X_{j-1})$ on $\Omega_V$, of total mass $\mathbb{E}T$. Summing~\eqref{eq:markovstep} over $j$, which is allowed since $\mathbb{E}T<\infty$,
+\[
+\nu(Kf)=\mathbb{E}\sum_{j=1}^TKf(X_{j-1})=\mathbb{E}\sum_{j=1}^Tf(X_j),\qquad \nu(Kf)-\nu(f)=\mathbb{E}f(X_T)-\mathbb{E}f(X_0)=0,
+\]
+because $X_T$ and $X_0$ both have law $\pi_P$. Thus $\nu/\mathbb{E}T$ is a stationary distribution of $K^Q_r$. Since $Q$ is irreducible, $r$ reaches every vertex, and~(F4) gives $\nu=(\mathbb{E}T)\,\pi_Q$. The term $j=1$ of $\nu$ is the law of $X_0$, which is $\pi_P$, and the other terms are nonnegative. Therefore $\pi_P(\xi)\le\nu(\{\xi\})=\mathbb{E}T\cdot\pi_Q(\xi)$, which is~\eqref{eq:A}.
+\end{proof}
+
+\begin{proof}[Step 2: $Q$ irreducible, general $P$]
+List the positive entries of $P-Q$ as $t_i=(P-Q)(x_i,r_i)$, $i=1,\dots,m$, and put $P_0=Q$ and $P_i=P_{i-1}+t_ie_{x_i}e_{r_i}^{\mathsf T}$, so $P_m=P$. Each $P_{i-1}\ge Q$ is irreducible, and each $P_i\le P$ is transient. Step~1 gives $\det(I-P_i)\pi_{P_i}(\xi)\le\det(I-P_{i-1})\pi_{P_{i-1}}(\xi)$ for each $i$, and the chain of inequalities gives~\eqref{eq:A}.
+\end{proof}
+
+\begin{proof}[Step 3: general $Q$]
+Let $U$ have all entries $1/(2|V|)$ and, for $0<\epsilon<1$, put $Q_\epsilon=(1-\epsilon)Q+\epsilon U$ and $P_\epsilon=(1-\epsilon)P+\epsilon U$. Then $0\le Q_\epsilon\le P_\epsilon$, $Q_\epsilon$ is irreducible, and $P_\epsilon$ has row sums at most $1-\epsilon/2$, so Step~2 applies. The determinants are continuous in $\epsilon$. For the laws, realize an instruction of $P_\epsilon$ at $y$ as follows: with probability $1-\epsilon$ (independently of everything else) use the corresponding instruction of $P$, and otherwise replace its jump destination by a $U$-distributed one; sleep instructions are unchanged. Until the first replaced instruction is read, the $P_\epsilon$-stabilization of $1_V$ coincides with the $P$-stabilization. The latter reads a finite number $N$ of instructions almost surely, so $|\pi_{P_\epsilon}(\xi)-\pi_P(\xi)|\le\mathbb{E}[1-(1-\epsilon)^N]\to0$ by bounded convergence. The same holds for $Q$, which is transient. Letting $\epsilon\to0$ in~\eqref{eq:A} for $(Q_\epsilon,P_\epsilon)$ proves Theorem~\ref{thm:A}.
+\end{proof}
+
+\begin{remark}\label{rem:checksA}
+The programs \texttt{code/check\_kernels.py} and \texttt{code/check\_independent.py}, which use different toppling orders, compute both sides of~\eqref{eq:A} atom by atom in exact rational arithmetic for the kernels listed in Table~\ref{tab:checks}; no violation occurs. If $\det(I-Q)=\det(I-P)$, which by~\eqref{eq:logdet} happens exactly when every positive entry of $P-Q$ lies on no cycle of $P$, then~\eqref{eq:A} for all atoms forces $\pi_P=\pi_Q$. For instance, $\pi_P$ is unchanged by deleting jumps that cannot be followed by a return.
+\end{remark}
+
+\section{Window multipliers}\label{sec:windows}
+
+\begin{corollary}[Isolating a window]\label{cor:window}
+Let $P$ be a transient kernel on $V$, $B\subset V$ and $C=V\setminus B$. For every event $E\subset\Omega_B$,
+\[
+\pi_P(\sigma|_B\in E)\le R_P(B)\,\pi_{P_B}(E),\qquad R_P(B)=\frac{\det(I-P_B)\det(I-P_C)}{\det(I-P)} .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $Q=P_B\oplus P_C$ be $P$ with all jumps between $B$ and $C$ removed, so $Q\le P$ and $\det(I-Q)=\det(I-P_B)\det(I-P_C)$. Under $Q$ no particle moves between $B$ and $C$, and the stabilizations of $1_B$ and $1_C$ use disjoint sets of instructions, so $\pi_Q=\pi_{P_B}\otimes\pi_{P_C}$. Apply Theorem~\ref{thm:A} to the event $\{\sigma|_B\in E\}$.
+\end{proof}
+
+From now on $V\subset\mathbb{Z}^d$ is finite, $P$ is simple random walk killed outside $V$, so $P(x,y)=1/(2d)$ for neighbours $x,y\in V$, and $R_V(B)=R_P(B)$. The inner boundary of $B$ is $\partial_{\mathrm{in}}B=\{y\in B:\ y\text{ has a neighbour outside }B\}$.
+
+\begin{proposition}[Intervals]\label{prop:interval}
+Let $V$ be an interval of $N=a+L+b$ sites and $B\subset V$ the interval of $L$ sites with $a$ sites of $V$ to its left and $b$ to its right. Then
+\[
+R_V(B)=\frac{(a+1)(L+1)(b+1)}{a+b+L+1}\le(L+1)\big(1+\min(a,b)\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $D_n=\det(I-P)$ for an interval of $n$ sites. Expanding along the last row gives $D_n=D_{n-1}-\frac14D_{n-2}$ with $D_0=D_1=1$, whose solution is $D_n=(n+1)/2^n$. The complement of $B$ consists of two intervals with no jumps between them, so $\det(I-P_C)=D_aD_b$, and the powers of $2$ cancel. If $a\le b$, then $(b+1)/(a+b+L+1)\le1$, which gives the inequality.
+\end{proof}
+
+For $B=[1,L]\subset V=[1,N]$ the multiplier is $(L+1)(N+1-L)/(N+1)\le L+1$. The same number is $G_V(L,L)/G_B(L,L)$, because the Green function of the interval is $G_{[1,N]}(y,z)=2\min(y,z)\,(N+1-\max(y,z))/(N+1)$.
+
+\begin{lemma}[Deleting a boundary]\label{lem:delete}
+Let $B_1,\dots,B_k\subset V$ be disjoint, let $Q$ be $P$ with all jumps between $B_i$ and $V\setminus B_i$ removed for every $i$, and let $S=\bigcup_i\partial_{\mathrm{in}}B_i$. For any enumeration $s_1,\dots,s_m$ of $S$, with $W_0=V$ and $W_i=W_{i-1}\setminus\{s_i\}$,
+\[
+\frac{\det(I-Q)}{\det(I-P)}\le\frac{\det(I-P_{V\setminus S})}{\det(I-P)}=\prod_{i=1}^mG_{W_{i-1}}(s_i,s_i).
+\]
+\end{lemma}
+
+\begin{proof}
+Extend $P_{V\setminus S}$ by zero rows and columns on $S$. Let $y,z\in V\setminus S$ be neighbours. If $y\in B_i$, then $y\notin\partial_{\mathrm{in}}B_i$, so $z\in B_i$. If $y\notin\bigcup_iB_i$, then $z\notin\bigcup_iB_i$, since otherwise $z\in B_i\setminus\partial_{\mathrm{in}}B_i$ would have the neighbour $y$ outside $B_i$. In both cases $Q(y,z)=P(y,z)$, so the extended matrix is bounded by $Q$ entrywise, and~\eqref{eq:mono} gives the inequality. The identity follows from~\eqref{eq:cramer}.
+\end{proof}
+
+\begin{proposition}[Transient dimensions]\label{prop:transient}
+Let $d\ge3$ and let $g_d<\infty$ be the expected number of visits to the origin of simple random walk on $\mathbb{Z}^d$ started at the origin. For all finite $B\subset V\subset\mathbb{Z}^d$, $R_V(B)\le g_d^{|\partial_{\mathrm{in}}B|}$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:delete} with $k=1$. Each factor $G_W(s,s)$ is the expected number of visits to $s$ of a walk started at $s$ and killed on leaving $W$, which is at most $g_d$.
+\end{proof}
+
+In dimension two the factors $G_W(s,s)$ are not bounded uniformly in $W$. The following bound replaces $g_d$ when $s$ is close to a deleted vertex or to the outside.
+
+\begin{lemma}[Path bound]\label{lem:path}
+Let $W\subset\mathbb{Z}^d$ be finite and $u\in W$. If there is a self-avoiding nearest-neighbour path $u=v_0,v_1,\dots,v_r$ with $v_r\notin W$, then $G_W(u,u)\le2dr$.
+\end{lemma}
+
+\begin{proof}
+The matrix $A=I-P_W$ is symmetric and positive definite. For $f:W\to\mathbb{R}$ extended by $0$ outside $W$, $2d\,f^{\mathsf T}Af=\sum_{\{y,z\}}(f(y)-f(z))^2$, the sum over all undirected edges of $\mathbb{Z}^d$. By the Cauchy--Schwarz inequality along the path, $f(u)^2\le r\sum_{i<r}(f(v_i)-f(v_{i+1}))^2\le 2dr\,f^{\mathsf T}Af$, and $G_W(u,u)=e_u^{\mathsf T}A^{-1}e_u=\sup_{f\ne0}f(u)^2/f^{\mathsf T}Af$.
+\end{proof}
+
+\section{One dimension}\label{sec:one}
+
+Throughout this section $d=1$ and $\rho_*=\rho_*(\lambda)$. We use the following consequences of~\cite[Propositions~8.5 and~8.6]{HJJ}: for every $\zeta>\rho_*$ there are $A,\kappa>0$ with
+\begin{equation}\label{eq:HJJ}
+\pi_{[1,L]}(S_L\ge\zeta L)\le Ae^{-\kappa L}\quad(L\ge1),
+\end{equation}
+and for every $0\le\zeta<\rho_*$ the same holds for $\pi_{[1,L]}(S_L\le\zeta L)$. Indeed, for $\zeta>\rho_*$ apply~\cite[Proposition~8.6]{HJJ} at a density strictly between $\rho_*$ and $\zeta$, and for $\zeta<\rho_*$ apply~\cite[Proposition~8.5]{HJJ} at a density strictly between $\zeta$ and $\rho_*$. Moreover $\mathbb{E}_{\pi_{[1,n]}}S_n/n\to\rho_*$~\cite[Theorem~1.1]{HJJ}.
+
+\begin{lemma}\label{lem:zetas}
+Conjecture~11 of~\cite{LS} holds in $d=1$ with $\zeta_s=\rho_*$.
+\end{lemma}
+
+\begin{proof}
+Let $V_n$ be an exhaustion of $\mathbb{Z}$ with $\#\partial V_n/\#V_n\to0$. Each maximal interval of $V_n$ contributes at least one point to $\partial V_n$, whether the inner or the outer boundary is meant, so the number of maximal intervals is $o(\#V_n)$. No jump connects two maximal intervals, so $\pi_{V_n}$ is the product of the laws $\pi_I$ over the maximal intervals $I$. Fix $\epsilon>0$ and $m\ge1$. By~\eqref{eq:HJJ} and its lower-tail version, $\mathbb{E}|S_I-\rho_*|I||\le\epsilon|I|+C_\epsilon e^{-c_\epsilon|I|}|I|$ for some $C_\epsilon,c_\epsilon>0$, while for intervals with $|I|<m$ the left side is at most $m$. Summing,
+\[
+\mathbb{E}\big|\,|{\operatorname{Stab}_{V_n}(1_{V_n})}|-\rho_*\#V_n\big|\le(\epsilon+C_\epsilon e^{-c_\epsilon m})\,\#V_n+m\cdot\#\{\text{maximal intervals}\}.
+\]
+Dividing by $\#V_n$, letting $n\to\infty$, then $m\to\infty$ and $\epsilon\to0$ gives convergence in $L^1$, hence in probability.
+\end{proof}
+
+\begin{lemma}[Sparse windows]\label{lem:sparse}
+Let $E$ be an event on $[1,L]$ and $p=\pi_{[1,L]}(E)$. Let $B_1,\dots,B_n$ be disjoint translates of $[1,L]$ inside $V=[1,N]$, let $E_i$ be the translate of $E$ to $B_i$, and let $K$ be the number of $i$ such that $E_i$ occurs under $\pi_V$. For $1\le k\le n$,
+\[
+\pi_V(K\ge k)\le\Big[\frac{e\,n\,(L+1)(N+k)\,p}{k^2}\Big]^k .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a set $J$ of $k$ windows and let $Q$ be the kernel of Lemma~\ref{lem:delete} for these windows. The components of $Q$ are the $k$ windows and $k+1$ (possibly empty) gaps of lengths $g_0,\dots,g_k$ with $\sum_jg_j=N-kL$. Since $\pi_Q$ is a product of the laws of its components (as in the proof of Corollary~\ref{cor:window}), the windows are independent with law $\pi_{[1,L]}$ up to translation under $\pi_Q$. By Theorem~\ref{thm:A} and the formula $D_n=(n+1)/2^n$,
+\[
+\pi_V\Big(\bigcap_{i\in J}E_i\Big)\le\frac{\det(I-Q)}{\det(I-P_V)}\,p^k=\frac{(L+1)^k\prod_{j=0}^k(g_j+1)}{N+1}\,p^k .
+\]
+One factor $g_j+1$ is at most $N+1$. The other $k$ factors have sum at most $N+k$, so their product is at most $(1+N/k)^k$ by the arithmetic--geometric mean inequality. Summing over the $\binom nk\le(en/k)^k$ choices of $J$ gives the claim.
+\end{proof}
+
+For $N\ge1$ let $\eta\sim\pi_{[1,N]}$, extended by $0$ outside $[1,N]$, and let $X$ be uniform on $[1,N]$ and independent of $\eta$. Let $\bar\pi_N$ be the law of the shifted configuration $(\eta(X-1+y))_{y\in\mathbb{Z}}$, so that window $[1,L]$ of the shifted configuration is $[X,X+L-1]$. The space $\Omega_{\mathbb{Z}}$ is compact, so subsequential weak limits exist, and they are translation invariant because a shift by one site changes $\bar\pi_N$ by at most $2/N$ in total variation.
+
+\begin{lemma}[Uniform convergence]\label{lem:uniform}
+Assume Conjecture~13 of~\cite{LS} in $\mathbb{Z}^d$, with limit law $\pi$. Then $\pi$ is translation invariant, and for every finite $W$, every event $E$ on $W$ and every $\epsilon>0$ there is $R$ such that $|\pi_V(E)-\pi(E)|<\epsilon$ for every box $V=\prod_{i=1}^d[a_i,b_i]$ containing the $R$-neighbourhood of $W$.
+\end{lemma}
+
+\begin{proof}
+If the second claim fails, there are boxes $V_m$ containing the $m$-neighbourhood of $W$ with $|\pi_{V_m}(E)-\pi(E)|\ge\epsilon$. Passing to a subsequence along which each of the $2d$ coordinates $a_i,b_i$ is monotone, the boxes are nested and exhaust $\mathbb{Z}^d$, contradicting Conjecture~13. For translation invariance, $\pi_{V+x}$ restricted to $W+x$ is the translate of $\pi_V|_W$, and $V_n+x$ is an exhaustion whenever $V_n$ is; by exhaustion independence both limits are $\pi$.
+\end{proof}
+
+\begin{proposition}[Transfer in one dimension]\label{prop:sparse}
+Let $E$ be an event on $[1,L]$ and $p=\pi_{[1,L]}(E)$.
+\begin{enumerate}
+\item[(a)] Under Conjecture~13 of~\cite{LS} in $d=1$, $\pi(E)\le\min\big(1,\sqrt e\,(L+1)\sqrt p\big)$.
+\item[(b)] Every subsequential weak limit $\bar\mu$ of $\bar\pi_N$ satisfies $\bar\mu(E)\le\min\big(1,\sqrt e\,(L+1)\sqrt p\big)$.
+\item[(c)] For $V=[1,N]$ and the window $[h+1,h+L]\subset V$, $\pi_V(E\text{ on }[h+1,h+L])\le(L+1)(1+\min(h,N-L-h))\,p$. Every subsequential limit $\mu_+$ of $\pi_{[1,N]}$ as $N\to\infty$ satisfies $\mu_+(E)\le(L+1)p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (c) is Corollary~\ref{cor:window} with Proposition~\ref{prop:interval}; the event is a cylinder, so the bound passes to the limit. For (a) and (b) we may assume $t_0:=\sqrt e(L+1)\sqrt p<1$. Fix $t\in(t_0,1)$.
+
+(a) Let $V=[1,nL]$ with its $n$ consecutive windows, so that $N=nL$ and $N+k\le n(L+1)$. By Lemma~\ref{lem:sparse} with $k=\lceil tn\rceil$, $\pi_V(K\ge k)\le[e(L+1)^2p/t^2]^{k}$, which tends to $0$ as $n\to\infty$. Since $K\le n$, $\mathbb{E}K/n\le t+\pi_V(K\ge\lceil tn\rceil)$. On the other hand, window $i$ seen from its own position is the window $[1,L]$ in an interval extending $(i-1)L$ sites to the left and $(n-i)L$ sites to the right. By Lemma~\ref{lem:uniform}, all but at most $2(R/L+2)$ of the $n$ windows have $|\pi_V(E_i)-\pi(E)|<\epsilon$, so $\mathbb{E}K/n\to\pi(E)$. Hence $\pi(E)\le t$ for every $t>t_0$.
+
+(b) For $N\ge2L$ and each offset $o\in\{0,\dots,L-1\}$, the windows $[o+(i-1)L+1,o+iL]$ with $o+iL\le N$ number $n_o\in\{\lfloor N/L\rfloor-1,\lfloor N/L\rfloor\}$, and $N+k\le(n_o+2)(L+1)$. Lemma~\ref{lem:sparse} with $k=\lceil tn_o\rceil$ gives $\pi_{[1,N]}(K_o\ge k)\le[e(L+1)^2(1+2/n_o)p/t^2]^k\to0$. Every window of $L$ consecutive sites inside $[1,N]$ belongs to exactly one offset family, so
+\[
+\bar\pi_N(E)\le\frac{L-1}{N}+\frac1N\sum_{o=0}^{L-1}\mathbb{E}K_o\le\frac{L-1}{N}+\frac{1}{N}\sum_{o=0}^{L-1}n_o\big(t+\pi_{[1,N]}(K_o\ge\lceil tn_o\rceil)\big),
+\]
+where $(L-1)/N$ accounts for the windows that leave $[1,N]$, and $\sum_on_o\le N$. Letting $N\to\infty$ along the subsequence, and using that $E$ is a cylinder event, gives $\bar\mu(E)\le t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(a) Let $\zeta>\rho_*$. By~\eqref{eq:HJJ} and Proposition~\ref{prop:sparse}(a), $\pi(S_L\ge\zeta L)\le\sqrt{eA}\,(L+1)e^{-\kappa L/2}$, which is at most $e^{-\kappa L/4}$ for $L\ge L_0$. To remove the constant for $L<L_0$ we use the density of $\pi$. By Lemma~\ref{lem:uniform}, $\pi(\eta(x)=\mathfrak s)$ does not depend on $x$, and averaging over the sites of $[1,n]$ and using uniform convergence away from the ends, $\pi(\eta(0)=\mathfrak s)=\lim_n\mathbb{E}_{\pi_{[1,n]}}S_n/n=\rho_*$. Markov's inequality gives $\pi(S_L\ge\zeta L)\le\rho_*/\zeta<1$ for every $L$. Hence $c=\min(\kappa/4,\log(\zeta/\rho_*)/L_0)$ works. For $0\le\zeta<\rho_*$ the same argument applies to the event $\{S_L\le\zeta L\}=\{L-S_L\ge(1-\zeta)L\}$, with the lower-tail version of~\eqref{eq:HJJ} and the bound $\pi(L-S_L\ge(1-\zeta)L)\le(1-\rho_*)/(1-\zeta)<1$. Since $\zeta_s=\rho_*$ by Lemma~\ref{lem:zetas}, this is Conjecture~20 in $d=1$. The same argument shows that Conjecture~13 implies Conjecture~15 of~\cite{LS} ($\pi\{\eta(0)=\mathfrak s\}=\zeta_s$) in $d=1$, and that every limit $\bar\mu$ in (b) has one-site density $\rho_*$.
+
+(b) The same proof applies with Proposition~\ref{prop:sparse}(b). The limit $\bar\mu$ is translation invariant, and $\bar\mu(\eta(1)=\mathfrak s)=\lim\bar\pi_N(\eta(1)=\mathfrak s)=\lim\mathbb{E}_{\pi_{[1,N]}}S_N/N=\rho_*$ along the subsequence.
+
+(c) This is Proposition~\ref{prop:sparse}(c) combined with~\eqref{eq:HJJ}; the factor $L+1$ does not change the exponential rate.
+\end{proof}
+
+\section{Near full occupancy}\label{sec:full}
+
+In this section $D$ is a finite set with a transient kernel $P$ and sleep rates $\lambda_x\in(0,\infty)$, $q_x=\lambda_x/(1+\lambda_x)$, and \emph{full} is the configuration with a sleeping particle at every site.
+
+\begin{lemma}[Full atom]\label{lem:fullatom}
+\[
+\pi_P(\text{full})\le\prod_{x\in D}\frac{\lambda_xG_P(x,x)}{1+\lambda_xG_P(x,x)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Order the sites $x_1,\dots,x_n$. We stabilize $1_D$ by an execution that gives each site, in this order, a \emph{first turn}, as long as no particle has been lost to the sink. At the start of the turn of $x=x_i$ every site carries exactly one particle and $x$ carries an active one. Fire $x$. A sleep instruction ends the turn successfully. After a jump, $x$ is empty and exactly one site carries two particles. Fire that site repeatedly; sleep instructions there have no effect, and each jump moves the extra particle according to $P$, waking a sleeper where it lands. This continues until the extra particle returns to $x$, which restores one particle per site with $x$ active, or is lost to the sink, which ends the procedure. After a return, fire $x$ again. All firings are legal. Sites whose turn has not come remain active, while earlier sleepers may have been woken; after the last turn, complete the stabilization arbitrarily. Since particles are never created, the final configuration is full only if no particle was lost, and then every first turn ended with a sleep instruction.
+
+In one attempt at $x$ the instruction is a sleep with probability $q_x$; otherwise the extra particle performs a $P$-walk from $x$, which escapes to the sink before returning to $x$ with probability $1/G_P(x,x)$. The number of attempts is geometric, and the probability that the turn ends in sleep before any loss is
+\[
+\frac{q_x}{1-(1-q_x)(1-1/G_P(x,x))}=\frac{\lambda_xG_P(x,x)}{1+\lambda_xG_P(x,x)} .
+\]
+By~(F2) the instructions read in the turn of $x_i$ are fresh given the history of the previous turns, so the probabilities multiply. By~(F1) the final configuration has law $\pi_P$.
+\end{proof}
+
+\begin{lemma}[Hole filling]\label{lem:holes}
+For every $H\subset D$, $\pi_P(\{y:\sigma(y)=0\}=H)\le\Big(\prod_{x\in H}q_x^{-1}\Big)\,\pi_P(\text{full})$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma\sim\pi_P$ be independent of the instructions and add one active particle at each site of $H$. By~(F1) and~(F3) the stabilization has law $\pi_P$. On the event that the holes of $\sigma$ are exactly $H$, the configuration after the additions has one particle per site, active exactly on $H$, and if the first instruction at every site of $H$ is a sleep, which has probability $\prod_{x\in H}q_x$ independently of $\sigma$, then the result is full.
+\end{proof}
+
+\begin{lemma}[Planar tile]\label{lem:tile}
+For simple random walk killed outside $D=[1,k]^2$, $G_D(x,x)\le8(1+\log k)$ for every $x\in D$.
+\end{lemma}
+
+\begin{proof}
+The functions $\phi_{ij}(x)=\frac{2}{k+1}\sin\frac{\pi ix_1}{k+1}\sin\frac{\pi jx_2}{k+1}$, $1\le i,j\le k$, form an orthonormal eigenbasis of $I-P_D$ with eigenvalues $\frac12\big(1-\cos\frac{\pi i}{k+1}\big)+\frac12\big(1-\cos\frac{\pi j}{k+1}\big)\ge\frac{i^2+j^2}{(k+1)^2}$, using $1-\cos\theta\ge2\theta^2/\pi^2$ on $[0,\pi]$. Since $\phi_{ij}(x)^2\le4/(k+1)^2$,
+\[
+G_D(x,x)=\sum_{i,j}\frac{\phi_{ij}(x)^2}{\text{eigenvalue}}\le4\sum_{i,j=1}^k\frac1{i^2+j^2}\le4\sum_{m=1}^k\frac{2m-1}{m^2}\le8(1+\log k),
+\]
+grouping the pairs by $m=\max(i,j)$.
+\end{proof}
+
+\begin{proposition}[Full atom of a cube]\label{prop:fullcube}
+Let $d\ge2$, $0<\lambda<\infty$ and $B_L=[1,L]^d$. There are $c_0,C_0>0$ depending on $d$ and $\lambda$ with $\pi_{B_L}(\text{full})\le C_0e^{-c_0L^d}$ for all $L$. For $d\ge3$ one may take $C_0=1$ and $c_0=\log(1+1/(\lambda g_d))$.
+\end{proposition}
+
+\begin{proof}
+For $d\ge3$ this is Lemma~\ref{lem:fullatom} with $G_{B_L}(x,x)\le g_d$, since $\lambda G/(1+\lambda G)$ is increasing in $G$. Let $d=2$, put $b_k=\log\big(1+1/(8\lambda(1+\log k))\big)$ and fix $k\ge2$ with $kb_k>4\log4$, which is possible because $kb_k\to\infty$. For $L\ge2k$ let $m=\lfloor L/k\rfloor$ and consider the $m^2$ tiles $T$ of side $k$ filling $[1,mk]^2$. Let $Q$ be the kernel of Lemma~\ref{lem:delete} for these tiles, and $S$ the union of their inner boundaries, so $|S|\le4km^2$. The set $S$ is connected and contains the corner $(1,1)$, which is adjacent to the outside of $B_L$. Delete $(1,1)$ first and then the other sites of $S$ in an order in which each has a previously deleted neighbour. By Lemma~\ref{lem:path} with $r=1$ each factor in Lemma~\ref{lem:delete} is at most $4$. Under $\pi_Q$ the tiles are independent with law $\pi_{[1,k]^2}$ up to translation, and by Lemmas~\ref{lem:fullatom} and~\ref{lem:tile} each is full with probability at most $e^{-b_kk^2}$. Theorem~\ref{thm:A} gives
+\[
+\pi_{B_L}(\text{full})\le4^{4km^2}e^{-b_kk^2m^2}=\exp\big(-(mk)^2(b_k-4\log4/k)\big)\le\exp\big(-\tfrac14(b_k-4\log 4/k)L^2\big),
+\]
+since $mk\ge L/2$ for $L\ge2k$. The finitely many $L<2k$ are absorbed into $C_0$.
+\end{proof}
+
+\begin{proposition}[A row of cubes]\label{prop:row}
+Let $d\ge2$ and assume Conjecture~13 of~\cite{LS} in $\mathbb{Z}^d$, with limit law $\pi$. Let $E$ be an event on $B_L=[1,L]^d$, $p=\pi_{B_L}(E)$ and $s=|\partial_{\mathrm{in}}B_L|\le2dL^{d-1}$. Then
+\[
+\pi(E)\le\min\Big(1,\big[e\,L\,(2d)^s\,p\big]^{1/2}\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $V=[1,nL]^d$ and $c=\lfloor(n-1)L/2\rfloor$, and let $B_i=[(i-1)L+1,iL]\times[c+1,c+L]^{d-1}$, $i=1,\dots,n$, be a row of cubes along the first axis. Let $E_i$ be the translate of $E$ to $B_i$ and $K$ the number of $i$ for which $E_i$ occurs. Fix a set $J=\{i_1<\dots<i_k\}$ and let $Q$ be the kernel of Lemma~\ref{lem:delete} for the cubes in $J$; under $\pi_Q$ these cubes are independent with law $\pi_{B_L}$ up to translation. Call $a_l=((i_l-1)L+1,c+1,\dots,c+1)$ the anchor of $B_{i_l}$. Delete the boundary sites cube by cube in the order of $J$; within $B_{i_l}$ delete $a_l$ first and then the rest of $\partial_{\mathrm{in}}B_{i_l}$, which is connected for $d\ge2$, in an order in which each site has a previously deleted neighbour. For non-anchors Lemma~\ref{lem:path} applies with $r=1$. For $a_1$ use the path along the first axis to the outside of $V$, of length $r_1=(i_1-1)L+1$. For $a_l$, $l\ge2$, use the path along the first axis towards $B_{i_{l-1}}$, stopped at its first deleted site. All sites of $B_{i_{l-1}}$ on this line have second coordinate $c+1$, so they lie in $\partial_{\mathrm{in}}B_{i_{l-1}}$ and are already deleted. The length is therefore at most $r_l=(i_l-i_{l-1})L$. Then $\sum_lr_l\le(i_k-1)L+1\le nL$, and the arithmetic--geometric mean inequality gives $\prod_lr_l\le(nL/k)^k$. With Theorem~\ref{thm:A},
+\[
+\pi_V\Big(\bigcap_{i\in J}E_i\Big)\le(2d)^{sk}\Big(\frac{nL}{k}\Big)^kp^k,\qquad\pi_V(K\ge k)\le\Big[e\,L\,(2d)^s\Big(\frac nk\Big)^2p\Big]^k .
+\]
+If $t_0:=[eL(2d)^sp]^{1/2}<t<1$ and $k=\lceil tn\rceil$, the right side tends to $0$ as $n\to\infty$, so $\limsup_n\mathbb{E}K/n\le t$. Cube $B_i$, translated to $B_L$, sits in a box extending $(i-1)L$ and $(n-i)L$ sites beyond it along the first axis and at least $c$ sites in the other directions. By Lemma~\ref{lem:uniform}, $\mathbb{E}K/n\to\pi(E)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+(a) Let $v=L^d$ and $h(\delta)=-\delta\log\delta-(1-\delta)\log(1-\delta)$. For $0<\delta\le1/2$, $\sum_{j\le\delta v}\binom vj\le e^{vh(\delta)}$. By Lemma~\ref{lem:holes} with $q=\lambda/(1+\lambda)$ and Proposition~\ref{prop:fullcube},
+\[
+\pi_{B_L}(S_L\ge(1-\delta)v)=\sum_{|H|\le\delta v}\pi_{B_L}(\text{holes}=H)\le e^{v(h(\delta)+\delta\log(1/q))}\,C_0e^{-c_0v}.
+\]
+Choose $\delta$ with $h(\delta)+\delta\log(1/q)\le c_0/2$; then the bound is $C_0e^{-c_0v/2}$.
+
+(b) By Corollary~\ref{cor:window} and Proposition~\ref{prop:transient}, for every finite $V\supset B_L$, $\pi_V(S_L\ge(1-\delta)L^d)\le g_d^{2dL^{d-1}}C_0e^{-c_0L^d/2}\le Ce^{-c_0L^d/4}$. The bound is uniform in $V$ and the event is a cylinder, so it passes to every subsequential local limit.
+
+(c) By (a) and Proposition~\ref{prop:row} with $d=2$ and $s\le4L$, $\pi(S_L\ge(1-\delta)L^2)\le[eL\,4^{4L}C_0e^{-c_0L^2/2}]^{1/2}\le Ce^{-c_0L^2/8}$.
+\end{proof}
+
+\begin{remark}\label{rem:noC}
+Assume Conjecture~13 in some $d\ge2$, with limit law $\pi$. By Theorem~\ref{thm:C}(b) or~(c), $\mathbb{E}_\pi S_L/L^d\le1-\delta+Ce^{-cL^d}$, and $\pi$ is translation invariant by Lemma~\ref{lem:uniform}, so $\pi(\eta(0)=\mathfrak s)\le1-\delta$. For $\zeta>1-\delta$, Markov's inequality gives $\pi(S_L\ge\zeta L^d)\le(1-\delta)/\zeta<1$ for every $L$. Since $\pi(S_L\ge\zeta L^d)\le\pi(S_L\ge(1-\delta)L^d)\le Ce^{-cL^d}$, the constant $C$ can be removed after decreasing $c$, as in the proof of Theorem~\ref{thm:B}(a). Thus the bound of Conjecture~20 holds for every $\zeta>1-\delta$.
+\end{remark}
+
+\begin{remark}[Spatial averages without Conjecture~13]\label{rem:average}
+Let $d\ge2$. For $N\ge1$ let $\eta\sim\pi_{[1,N]^d}$, extended by $0$ outside $[1,N]^d$, let $X$ be uniform on $[1,N]^d$ and independent of $\eta$, and let $\bar\pi^{(d)}_N$ be the law of $(\eta(X-\mathbf{1}+y))_{y\in\mathbb{Z}^d}$, where $\mathbf{1}=(1,\dots,1)$; the cube $B_L$ of the shifted configuration is $X+[0,L-1]^d$. Then every subsequential weak limit $\bar\mu$ of $(\bar\pi^{(d)}_N)_{N\ge1}$ satisfies $\bar\mu(E)\le\min\big(1,[e\,L\,(2d)^s\,p]^{1/2}\big)$ in the notation of Proposition~\ref{prop:row}, without assuming Conjecture~13. With Theorem~\ref{thm:C}(a), as in the proof of Theorem~\ref{thm:C}(c), this gives $\bar\mu(S_L\ge(1-\delta)L^d)\le[eL(2d)^{2dL^{d-1}}C_0e^{-c_0L^d/2}]^{1/2}\le Ce^{-c_0L^d/8}$ for all $L\ge1$.
+
+To prove the first claim, assume $t_0:=[eL(2d)^sp]^{1/2}<1$, fix $t\in(t_0,1)$, let $N\ge3L$ and $V=[1,N]^d$. For an offset $o\in\{0,\dots,L-1\}^d$ and $i\in\mathbb{Z}^d$ with all $i_j\ge1$ put $B_{o,i}=\prod_{j=1}^d[o_j+(i_j-1)L+1,\,o_j+i_jL]$. Then $B_{o,i}\subset V$ if and only if $i_j\le n_j:=\lfloor(N-o_j)/L\rfloor$ for every $j$; let $I_o$ be the set of these $i$, $n_o=|I_o|=\prod_jn_j$, and $K_o$ the number of $i\in I_o$ for which the translate of $E$ to $B_{o,i}$ occurs. Since $o_1<L$, we have $N<(n_1+2)L$.
+
+Fix $J\subset I_o$ with $|J|=k$ and let $Q$ be the kernel of Lemma~\ref{lem:delete} for the cubes $B_{o,i}$, $i\in J$. A \emph{row} is a maximal set of cubes of $J$ with the same $(i_2,\dots,i_d)$, and the anchor of $B_{o,i}$ is its corner $(o_j+(i_j-1)L+1)_{j\le d}$. Delete the boundary sites row by row; within a row, cube by cube in increasing order of $i_1$; within a cube, the anchor first and then the rest of its inner boundary, which is connected, in an order in which each site has a previously deleted neighbour. For non-anchors Lemma~\ref{lem:path} applies with $r=1$. For an anchor, follow the line in direction $-e_1$ and stop at the first site outside the current set $W$. For the first cube of a row this happens after at most $o_1+(i_1-1)L+1$ steps, at the latest when the line leaves $V$. For a later cube with predecessor $B_{o,i'}$ in its row, the line reaches $B_{o,i'}$ after at most $(i_1-i_1')L$ steps, in a site whose coordinates $2,\dots,d$ are the smallest ones of $B_{o,i'}$; this site lies in $\partial_{\mathrm{in}}B_{o,i'}$ and has already been deleted. The anchor lengths $r$ of one row therefore sum to at most $o_1+(n_1-1)L+1\le N$. There are at most $n_o/n_1$ rows, so the sum of all anchor lengths is at most $Nn_o/n_1\le(1+2/n_1)n_oL$. By Lemma~\ref{lem:path} each anchor factor in Lemma~\ref{lem:delete} is at most $2dr$, and each of the other factors is at most $2d$. With Theorem~\ref{thm:A}, the arithmetic--geometric mean inequality and $\binom{n_o}{k}\le(en_o/k)^k$,
+\[
+\pi_V(K_o\ge k)\le\Big[e\,L\,(2d)^s\Big(1+\frac2{n_1}\Big)\Big(\frac{n_o}k\Big)^2p\Big]^k .
+\]
+For $k=\lceil tn_o\rceil$ the right side is at most $[(1+2/n_1)t_0^2/t^2]^{tn_o}$, which tends to $0$ as $N\to\infty$ uniformly in $o$, since $n_1\ge\lfloor N/L\rfloor-1$ and $n_o\ge(\lfloor N/L\rfloor-1)^d$. Every cube $x+[0,L-1]^d\subset V$ equals $B_{o,i}$ for exactly one pair $(o,i)$, namely $o_j\equiv x_j-1\pmod L$, and at most $d(L-1)N^{d-1}$ sites $x\in V$ give a cube not contained in $V$. Hence, with $\sum_on_o\le N^d$,
+\[
+\bar\pi^{(d)}_N(E)\le\frac{d(L-1)}N+\frac1{N^d}\sum_o\mathbb{E}K_o\le\frac{d(L-1)}N+t+\max_o\pi_V\big(K_o\ge\lceil tn_o\rceil\big).
+\]
+The event $E$ is a cylinder, so letting $N\to\infty$ along the subsequence gives $\bar\mu(E)\le t$, and $t>t_0$ was arbitrary.
+\end{remark}
+
+\begin{remark}\label{rem:constants}
+The constants in Theorem~\ref{thm:C} are explicit but far from sharp. In $d=2$ at $\lambda=1$, the smallest tile side with $kb_k>4\log4$ is $k=301$, for which $(b_k-4\log4/k)/4\approx1.07\times10^{-5}$. Optimizing over $k$ gives $k=3852$ and $c_0\approx2.99\times10^{-3}$, and the largest $\delta$ with $h(\delta)+\delta\log2<c_0/2$ is then about $1.4\times10^{-4}$. These numbers are produced by \texttt{code/check\_independent.py} (output in \texttt{data/independent.txt}), which also evaluates $\max_xG_{[1,k]^2}(x,x)$ by the spectral formula for $2\le k\le40$; the ratio to $8(1+\log k)$ stays below $0.09$, so Lemma~\ref{lem:tile} is far from sharp. In $d\ge3$, $c_0=\log(1+1/(\lambda g_d))$.
+\end{remark}
+
+\section{Further remarks}\label{sec:remarks}
+
+\begin{remark}[A flux bound]\label{rem:flux}
+Window bounds can also be obtained by counting the particles that enter the window, which is the method of Johnson, Junge and Meisel~\cite[Section~3]{JJM}. It rests on the boundary-input identity~\cite[Lemma~3.1]{JJM},~\cite[Lemma~4.1]{HRS}; where~\cite{JJM} bound the number of boundary inputs by a least-action comparison, we use the mean jump counts of Lemma~\ref{lem:mean} (compare~\cite[Proposition~5.8]{JJM}). For a finite set $V$ with transient kernel $P$, $B\subset V$, $C=V\setminus B$, $D=\{y\in B:\ P(z,y)>0\text{ for some }z\in C\}$, $b=|D|$ and an event $E$ on $B$ with $p=\pi_{P_B}(E)$, one has for every integer $M\ge0$
+\[
+\pi_P(E\text{ on }B)\le\binom{M+b}{b}p+\frac{H}{M+1},\qquad H=\sum_{y\in B}\sum_{z\in C}G_P(y,z)P(z,B).
+\]
+To see this, let $\eta\sim\pi_P$ be independent of the instructions, add one active particle at each site of $B$ and stabilize; by~(F3) the result has law $\pi_P$. Let $m^*\in\mathbb{N}^D$ count the jumps from $C$ into each site of $D$. In a legal complete execution on $V$, the subsequence of firings at sites of $B$ is a legal complete execution on $B$ with kernel $P_B$ for the initial configuration $\eta|_B+1_B+m^*$, because the particles that arrive later are present from the start. So the final configuration on $B$ is $Z(m^*)$, where $Z(m)$ denotes the $P_B$-stabilization of $\eta|_B+1_B+m$ with the instructions at sites of $B$. For each deterministic $m$, $Z(m)\sim\pi_{P_B}$ given $\eta$ by~(F1) and~(F3). Hence $\pi_P(E\text{ on }B)\le\Pb(|m^*|_1>M)+\sum_{|m|_1\le M}\Pb(Z(m)\in E)$. Lemma~\ref{lem:mean} with $a=1_B$ gives $u=1_BG_P$, so $\mathbb{E}|m^*|_1=\sum_{z\in C}u(z)P(z,B)=H$, and Markov's inequality finishes the proof. For an interval window of $L$ sites at distance $h$ from the nearer end of an interval, $b\le2$ and $H\le2L(h+L)$, and with~\eqref{eq:HJJ} and $M=\lfloor e^{\kappa L/4}\rfloor$ this gives exponential bounds for $h\le e^{\kappa L/8}$. Proposition~\ref{prop:sparse}(c) gives the stronger bound $(L+1)(1+h)p$.
+\end{remark}
+
+\begin{remark}[Exact finite checks]\label{rem:checks}
+Table~\ref{tab:checks} lists the exact checks. Each program uses only the Python standard library and is in \texttt{code/}, and its output is in \texttt{data/}. The checks of Theorem~\ref{thm:A} compute $\pi_P$ by solving the absorbing chain of the stabilization of $1_V$ in rational arithmetic. \texttt{check\_kernels.py} fires the last unstable site and skips sleep instructions at sites with several particles. \texttt{check\_independent.py} fires the first unstable site and keeps them as self-loops, and it also verifies the stationarity~(F3) under one addition at each site. \texttt{check\_domination.py} propagates the absorbing chain in integer arithmetic and charges the unresolved mass, at most $2^{-65}$, to every atom. Its largest certified ratio of $\pi_{[1,N]}|_{[1,L]}$ to $\pi_{[1,L]}$ is $1.743$, at $N=6$, $L=3$, $q=1/4$ (output in \texttt{data/domination.txt}), against the bound $16/7\approx2.286$ of Proposition~\ref{prop:interval}.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{3.7cm}p{5.6cm}p{5.0cm}}
+\hline
+Program & Statement and inputs & Outcome\\
+\hline
+\texttt{check\_kernels.py} & \eqref{eq:A}, Lemmas~\ref{lem:fullatom},~\ref{lem:holes}: all $95$ pairs $Q\le P$ of transient $2$-site kernels with entries in $\{0,\frac12,1\}$, $q=(\frac13,\frac34)$; $40$ random $3$-site pairs, entries in $\frac15\mathbb{Z}$, $q=(\frac15,\frac12,\frac45)$ & $700$ atom inequalities, $0$ violations; Lemmas~\ref{lem:fullatom},~\ref{lem:holes} on $100$ inputs\\
+\texttt{check\_independent.py} & \eqref{eq:A}, (F3), Lemmas~\ref{lem:fullatom},~\ref{lem:holes}: $60$ random pairs on $3$ or $4$ sites, $39$ with $Q$ reducible; random site-dependent $q_x$ & $576$ atoms, $0$ violations; $36$ exact stationarity identities\\
+\texttt{check\_blocks.py} & the cut-determinant formula and the bound in the proof of Lemma~\ref{lem:sparse} for $n\le5$ windows, $L\in\{1,2,4\}$; the bound in the proof of Proposition~\ref{prop:row} for $d=2$, $nL\le6$ & $168$ exact identities and bounds; $38$ bounds\\
+\texttt{check\_domination.py} & $\pi_{[1,N]}|_{[1,L]}\le\frac{(L+1)(N+1-L)}{N+1}\pi_{[1,L]}$ for $N\le6$, $q\in\{\frac14,\frac12,\frac34\}$ & $342$ atoms in $45$ cases, certified\\
+\hline
+\end{tabular}
+\caption{Exact checks of the finite statements.}\label{tab:checks}
+\end{table}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Conjecture~13 in one dimension.} Prove that $\pi_V|_W$ converges along every exhaustion of $\mathbb{Z}$. The proof of Theorem~\ref{thm:B}(a) uses this hypothesis only through Lemma~\ref{lem:uniform}: to identify the average $\mathbb{E}K/n$ over the windows of a partition with the probability for one fixed window, and to identify $\pi(\eta(0)=\mathfrak s)=\rho_*$, which removes the constant for small $L$. Lemma~\ref{lem:sparse} controls only that average. Without the hypothesis the argument covers spatial averages (Theorem~\ref{thm:B}(b)) and windows at bounded distance from an end (Proposition~\ref{prop:sparse}(c)), but not a fixed window whose distances to both ends of $[1,N]$ grow with $N$.
+
+\item \emph{The exponential rate in one dimension.} Under Conjecture~13, or for the limits $\bar\mu$ of Theorem~\ref{thm:B}(b), show that $\limsup_L\frac1L\log\pi(S_L\ge\zeta L)\le\limsup_L\frac1L\log\pi_{[1,L]}(S_L\ge\zeta L)$; Proposition~\ref{prop:sparse} gives only half of the right side. The proof stops at Lemma~\ref{lem:sparse}. A single window at distance $h$ from both ends has multiplier $(L+1)(h+1)^2/(2h+L+1)$ in~\eqref{eq:window}, which is of order $(L+1)h$ for $h\ge L$. This is subexponential in $L$ but unbounded as $h\to\infty$ with $L$ fixed, and Conjecture~13 gives no rate at which $h$ must grow. With $k$ windows, the gap factors $\prod_j(g_j+1)$ together with the binomial coefficient cost $(Cn/k)^{2k}$, and the counting bound becomes effective only when $k/n$ exceeds a constant times $(L+1)\sqrt p$. For half-line limits the rate is preserved (Theorem~\ref{thm:B}(c)).
+
+\item \emph{Quantitative constants.} Let $\delta^*(d,\lambda)$ be the supremum of the $\delta$ for which Theorem~\ref{thm:C}(a) holds with some $c,C>0$; the argument of Remark~\ref{rem:noC} gives $\delta^*\le1-\limsup_L\mathbb{E}_{\pi_{B_L}}S_L/L^d$. Determine the order of $\delta^*$ as $\lambda\to\infty$. In $d\ge3$ the present proof gives $\delta^*\ge\delta$ with $\delta\asymp p_{\mathrm{esc}}/(\lambda\log\lambda)$, since $c_0=\log(1+p_{\mathrm{esc}}/\lambda)$ with $p_{\mathrm{esc}}=1/g_d$ and for the largest $\delta$ allowed by the condition $h(\delta)+\delta\log(1/q)\le c_0/2$ in the proof of Theorem~\ref{thm:C}(a) one has $\delta\log(1/\delta)\sim p_{\mathrm{esc}}/(2\lambda)$ as $\lambda\to\infty$, because $h(\delta)=\delta\log(1/\delta)+O(\delta)$ and $\log(1/q)=\log(1+1/\lambda)$. This differs from $p_{\mathrm{esc}}/\lambda$ only by a logarithm. Compare $\delta^*$ with the vacancy density $1-\rho_c$, which is of order $p_{\mathrm{esc}}/\lambda$ in $d\ge3$ and lies between $c/(\lambda\log^2\lambda)$ and $C/(\lambda\log\lambda)$ in $d=2$~\cite[Theorem~2]{KM},~\cite[Theorem~1.2]{AFG}. The proof loses at three steps. Lemma~\ref{lem:fullatom} uses only the first turn of each site. In $d=2$ the tiling pays the surface factor $4^{|S|}$, which forces a large tile ($k\ge301$ at $\lambda=1$). The hole-counting step pays the entropy $h(\delta)$ against the small rate $c_0$ (Remark~\ref{rem:constants}).
+
+\item \emph{Intermediate densities in $d\ge2$.} Prove that for every $\zeta>\rho_c(d,\lambda)$ there are $c,C>0$ with $\pi_{B_L}(S_L\ge\zeta L^d)\le Ce^{-cL^d}$ for all $L$, the $d\ge2$ analogue of~\cite[Theorem~8.4 and Proposition~8.6]{HJJ}; as a first step, give an explicit threshold strictly below the value $1-\delta$ produced by the proof of Theorem~\ref{thm:C}. Corollary~\ref{cor:window} with Proposition~\ref{prop:transient} ($d\ge3$) or Proposition~\ref{prop:row} ($d=2$, under Conjecture~13) would transfer any such bound to infinite volume. The proof of Theorem~\ref{thm:C}(a) stops at Lemma~\ref{lem:fullatom}, which bounds only the full atom. Lemma~\ref{lem:holes} converts it into bounds only for densities within $\delta$ of $1$. No analogue in $d\ge2$ of the interval tails~\cite[Propositions~8.5 and~8.6]{HJJ} is available, and the existence of $\zeta_s$ (Conjecture~11 of~\cite{LS}) is open there.
+
+\item \emph{The plane without Conjecture~13.} Show that every subsequential wired local limit in $d=2$ satisfies Theorem~\ref{thm:C}(c). In $d\ge3$ this follows from the uniform multiplier of Proposition~\ref{prop:transient}, whose proof bounds each factor $G_W(s,s)$ of Lemma~\ref{lem:delete} by $g_d$. In $d=2$, $G_V(s,s)$ grows logarithmically with the distance from $s$ to $\mathbb{Z}^2\setminus V$, so this bound on $R_V(B)$ is not uniform in $V$. Proposition~\ref{prop:row} controls only averages along a row, which are identified with a fixed window only through Lemma~\ref{lem:uniform}. For the spatially averaged limits of Remark~\ref{rem:average} the bound of Theorem~\ref{thm:C}(c) holds without Conjecture~13, because there the counting bound is applied to an average over all cubes of a partition and never has to be identified with a fixed cube.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:checksA},~\ref{rem:constants} and~\ref{rem:checks} are in the directory \texttt{code/} accompanying this paper, and their recorded outputs are in \texttt{data/}. The source of this paper, the programs and their outputs are in the repository \url{https://github.com/yspennstate/activated-random-walk-determinant-comparison}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:A},~\ref{thm:B} and~\ref{thm:C}, their proofs and the programs \texttt{check\_kernels.py}, \texttt{check\_blocks.py} and \texttt{check\_domination.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the program \texttt{check\_independent.py}. No proof assistant was used. The conjectures are due to Levine and Silvestri~\cite{LS}; the exact sampler, its stationarity and the uniqueness criterion are due to Levine and Liang~\cite{LL}; the interval tail bounds and the identification of the critical densities in one dimension are due to Hoffman, Johnson and Junge~\cite{HJJ}; the boundary-input identity and the mean-odometer identity are due to Johnson, Junge and Meisel~\cite{JJM} and to Hoffman, Richey and Son~\cite{HRS}; and the loop device on a fully occupied background is due to Asselah, Forien and Gaudilli\`ere~\cite{AFG}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AJ}
+S.~R.~Athreya and A.~A.~J\'arai,
+\emph{Infinite volume limit for the stationary distribution of abelian sandpile models},
+Comm.\ Math.\ Phys.\ \textbf{249} (2004), no.~1, 197--213. \url{https://doi.org/10.1007/s00220-004-1080-0}; erratum, Comm.\ Math.\ Phys.\ \textbf{264} (2006), 843, \url{https://doi.org/10.1007/s00220-006-1557-0}.
+
+\bibitem{AFG}
+A.~Asselah, N.~Forien and A.~Gaudilli\`ere,
+\emph{The critical density for activated random walks is always less than 1},
+Ann.\ Probab.\ \textbf{52} (2024), no.~5, 1607--1649. \url{https://doi.org/10.1214/23-AOP1674}; arXiv:2210.04779v2.
+
+\bibitem{Fo}
+N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for activated random walks on the line},
+preprint, 2025, arXiv:2502.02579v2.
+
+\bibitem{FG}
+N.~Forien and A.~Gaudilli\`ere,
+\emph{Active phase for activated random walks on the lattice in all dimensions},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{60} (2024), no.~2, 1188--1214. \url{https://doi.org/10.1214/22-AIHP1341}; arXiv:2203.02476v2.
+
+\bibitem{HJJ}
+C.~Hoffman, T.~Johnson and M.~Junge,
+\emph{The density conjecture for activated random walk},
+preprint, 2024, arXiv:2406.01731v2.
+
+\bibitem{HJJM}
+C.~Hoffman, T.~Johnson, M.~Junge and J.~Meisel,
+\emph{Activated random walk exhibits self-organized criticality},
+preprint, 2026, arXiv:2605.00207v1.
+
+\bibitem{HRS}
+C.~Hoffman, J.~Richey and H.~Son,
+\emph{Local density of activated random walk on $\mathbb{Z}$},
+preprint, 2026, arXiv:2601.07816v1.
+
+\bibitem{JJM}
+T.~Johnson, M.~Junge and J.~Meisel,
+\emph{Stationary activated random walk: regularity, heavy tails, and remixing},
+preprint, 2026, arXiv:2609.31843v1.
+
+\bibitem{KM}
+H.~Kaufman and J.~Meisel,
+\emph{Asymptotic behavior of the critical density of activated random walk},
+preprint, 2025, arXiv:2512.00720v1.
+
+\bibitem{LL}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ \textbf{29} (2024), 1--20. \url{https://doi.org/10.1214/24-EJP1220}; arXiv:2110.14008v3 (numbering of results as in arXiv v3).
+
+\bibitem{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ \textbf{21} (2024), 1--27. \url{https://doi.org/10.1214/24-PS25}; arXiv:2306.01698v2 (numbering of conjectures and sections as in arXiv v2).
+
+\bibitem{LSjsp}
+L.~Levine and V.~Silvestri,
+\emph{How far do activated random walkers spread from a single source?},
+J.\ Stat.\ Phys.\ \textbf{185} (2021), no.~3, Paper No.~18. \url{https://doi.org/10.1007/s10955-021-02836-9}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

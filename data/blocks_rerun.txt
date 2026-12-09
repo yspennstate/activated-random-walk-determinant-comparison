@@ -1,0 +1,2 @@
+interval families: 168 exact ratios and AM-GM bounds
+square families: 38 determinant bounds

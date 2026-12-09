@@ -1,0 +1,3 @@
+two vertices: 21 absorbing kernels, 95 ordered pairs, 380 atom inequalities
+three vertices: 40 ordered pairs, 320 atom inequalities
+full-atom and hole-filling inequalities also passed on 100 kernel/sleep-rate inputs

@@ -1,0 +1,6 @@
+Theorem A: 60 random pairs Q<=P (n=3,4; 39 with Q reducible), 576 atoms, 0 violations, min ratio rhs/lhs = 1.000000
+Levine-Liang stationarity: 36 (kernel, addition site) pairs exact
+full-atom bound and hole-filling bound: passed on all 60 kernels
+max_x G_[1,k]^2(x,x) / (8(1+log k)) over 2<=k<=40: 0.0893 (<= 1)
+lambda=1.0: smallest tile side k with k b_k > 4 log 4 is 301; c0 = (b_k - 4 log4/k)/4 = 1.072e-05; best k = 3852, c0 = 2.994e-03
+largest delta with h(delta)+delta log(1/q) < c0/2 at best k: 1.418e-04
